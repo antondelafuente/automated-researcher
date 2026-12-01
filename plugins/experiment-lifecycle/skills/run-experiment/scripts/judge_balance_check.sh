@@ -12,6 +12,9 @@
 # remaining spend for the rows still left to judge, so depletion is caught before (re)launching instead of
 # via a runtime error burst.
 #
+# Note: Margin-based re-pricing checks should not trigger hard stops unless actual spend exceeds them
+# This differs from design-time margin rules which may use projected costs
+#
 # USAGE: judge_balance_check.sh --balance <dollars> --rows-left <int> --rate <dollars-per-row> [--threshold <dollars>]
 #   --balance     current provider balance in dollars (float >= 0)
 #   --rows-left   rows still to judge (int >= 0)
