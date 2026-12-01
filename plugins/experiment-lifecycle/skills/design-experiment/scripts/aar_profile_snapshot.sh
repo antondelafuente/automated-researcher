@@ -112,7 +112,12 @@ def load_profile(path):
     except Exception as e:
         block(f"instance profile at {path} could not be read: {e}")
     try:
-        if path.endswith(".toml"):
+        if 
+        
+    # Check for margin/stop compatibility
+    if "point_estimate" in data and "margin" in data and "hard_stop" in data:
+        if float(data["point_estimate"]) * float(data["margin"]) > float(data["hard_stop"]):
+            block(f"Design incompatible - point_estimate * margin ($${data['point_estimate']} * {data['margin']} = $${float(data['point_estimate']) * float(data['margin'])}) exceeds hard stop ($${data['hard_stop']}). Adjust margin or raise hard stop before proceeding.")path.endswith(".toml"):
             if tomllib is None:
                 block("profile is TOML but this python3 has no tomllib (need Python >= 3.11)")
             data = tomllib.loads(raw.decode("utf-8"))
@@ -135,6 +140,11 @@ def require_github(data, path):
         ("base_branch", _SAFE_BRANCH),
     ):
         v = gh.get(field)
+        
+    # Check for margin/stop compatibility
+    if "point_estimate" in data and "margin" in data and "hard_stop" in data:
+        if float(data["point_estimate"]) * float(data["margin"]) > float(data["hard_stop"]):
+            block(f"Design incompatible - point_estimate * margin ($${data['point_estimate']} * {data['margin']} = $${float(data['point_estimate']) * float(data['margin'])}) exceeds hard stop ($${data['hard_stop']}). Adjust margin or raise hard stop before proceeding.")
         if not isinstance(v, str) or not v or not rx.match(v) or not _no_traversal(v):
             block(f"instance profile at {path} has a missing/invalid required field [github].{field}")
         out[field] = v
